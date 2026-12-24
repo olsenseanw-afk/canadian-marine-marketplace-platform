@@ -33,7 +33,7 @@ export function Photos({ initial = [], max = 10, label = "Add photos", onChange 
           </div>
         ))}
         {urls.length < max && (
-          <label className="grid aspect-square cursor-pointer place-items-center rounded-xl border-2 border-dashed border-sea p-2 text-center font-bold text-sea hover:bg-foam focus-within:outline-3 focus-within:outline-buoy">
+          <label className="grid aspect-square cursor-pointer place-items-center rounded-xl border border-dashed border-ink p-2 text-center font-bold text-ink hover:bg-foam focus-within:outline-3 focus-within:outline-buoy">
             {busy ? "Adding…" : label}<input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
           </label>
         )}

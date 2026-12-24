@@ -18,7 +18,7 @@ export function Form({ action, children, className, sure }: { action: (s: State,
   );
 }
 export function Said({ s }: { s: State }) {
-  return <div aria-live="polite">{s?.error && <p className="mt-3 rounded-lg bg-[#fdebe8] px-4 py-3 text-[#8f1a08]">{s.error}</p>}{s?.ok && <p className="mt-3 rounded-lg bg-foam px-4 py-3 text-deep">{s.ok}</p>}</div>;
+  return <div aria-live="polite">{s?.error && <p className="mt-3 border-l-4 border-buoy pl-3 text-buoyd">{s.error}</p>}{s?.ok && <p className="mt-3 border-l-4 border-go pl-3 text-go">{s.ok}</p>}</div>;
 }
 export function Btn({ children, className = "btn go", name, value }: { children: ReactNode; className?: string; name?: string; value?: string }) {
   const busy = useContext(Busy);

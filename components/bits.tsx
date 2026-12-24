@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Card } from "@/lib/server/catalog";
+import { CONDITIONS } from "@/lib/config";
 import { money } from "@/lib/domain";
 import { now } from "@/lib/server/clock";
 
@@ -10,12 +11,14 @@ export function until(d: Date) {
 const n = (k: number, w: string) => `${k} ${w}${k === 1 ? "" : "s"}`;
 export function ItemCard({ l }: { l: Card }) {
   return (
-    <Link href={`/item/${l.id}`} className="group block min-w-0 no-underline text-ink">
-      <div className="aspect-square overflow-hidden rounded-2xl bg-foam"><img src={l.photos[0]} alt="" loading="lazy" className="size-full object-cover transition-transform group-hover:scale-[1.03]" /></div>
-      <p className="mt-2 line-clamp-2 leading-snug group-hover:underline">{l.title}</p>
-      <p className="font-head text-2xl font-bold">{money(l.price)}</p>
-      <p className="text-base leading-snug">{l.format === "auction" ? <span className="text-buoyd">{n(l.bids, "bid")}, ends {until(l.ends_at!)}</span> : l.offers_ok ? "Buy now or make an offer" : "Buy now"}</p>
-      <p className="hint leading-snug">{l.km != null ? `${l.city}, ${l.km} km away` : l.city}{!l.ships && ". Pickup only"}</p>
+    <Link href={`/item/${l.id}`} className="group grid min-w-0 grid-cols-[8.5rem_1fr] gap-x-4 border-t border-line py-3 text-ink no-underline sm:block sm:border-0 sm:py-0">
+      <img src={l.photos[0]} alt="" loading="lazy" className="aspect-square w-full bg-foam object-cover" />
+      <div className="min-w-0 sm:mt-2">
+        <p className="line-clamp-3 leading-snug text-sea group-hover:underline sm:line-clamp-2">{l.title}</p>
+        <p className="mt-1 text-xl font-bold leading-tight">{money(l.price)}</p>
+        <p className="text-base leading-snug">{l.format === "auction" ? <>{n(l.bids, "bid")}, <span className="text-buoyd">ends {until(l.ends_at!)}</span></> : l.offers_ok ? "or best offer" : "Buy now"}</p>
+        <p className="hint leading-snug">{CONDITIONS[l.condition]}. {l.km != null ? `${l.city}, ${l.km} km` : l.city}{!l.ships && ", pickup only"}</p>
+      </div>
     </Link>
   );
 }
