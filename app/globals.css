@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-head: var(--font-title), system-ui, sans-serif;
+  --color-ink: #0f2a30; --color-soft: #48636a; --color-line: #c9dadb; --color-foam: #eaf4f3;
+  --color-sea: #0a5f66; --color-deep: #07444a; --color-shallow: #9fd3cf; --color-buoy: #d8321a; --color-buoyd: #b02410;
+}
+@layer base {
+  html { font-size: 112.5%; color-scheme: light; scroll-padding-top: 1rem; }
+  body { @apply bg-white text-ink font-sans leading-relaxed; overflow-x: clip; }
+  h1, h2, h3 { @apply font-head font-bold leading-tight; text-wrap: balance; }
+  h1 { @apply text-3xl sm:text-4xl; } h2 { @apply text-2xl; } h3 { @apply text-lg; }
+  a:not([class]) { @apply text-sea underline underline-offset-3; }
+  :focus-visible { outline: 3px solid var(--color-buoy); outline-offset: 2px; border-radius: 4px; }
+  label { @apply block; }
+  input:not([type=checkbox], [type=radio], [type=file], [type=range]), select, textarea { @apply mt-1 block w-full min-h-12 rounded-lg border-2 border-line bg-white px-3 py-2 text-ink; }
+  input:focus, select:focus, textarea:focus { @apply border-sea; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline-color: var(--color-sea); outline-offset: 0; }
+  input[type=checkbox], input[type=radio] { @apply size-6 shrink-0; accent-color: var(--color-sea); }
+  summary { @apply cursor-pointer min-h-12 flex items-center; }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-xl px-6 py-2 text-center font-bold no-underline cursor-pointer; }
+  .btn:disabled { @apply opacity-60 cursor-wait; }
+  .go { @apply bg-buoy text-white hover:bg-buoyd; }
+  .alt { @apply border-2 border-sea text-sea bg-white hover:bg-foam; }
+  .quiet { @apply inline-flex min-h-11 items-center text-sea underline underline-offset-3 cursor-pointer; }
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .narrow { @apply mx-auto w-full max-w-2xl px-4 sm:px-6; }
+  .hint { @apply text-base text-soft; }
+  .panel { @apply rounded-2xl bg-foam p-5; }
+  .grid-items { @apply grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4; }
+}
+@media print { header, footer, .noprint { display: none !important; } }
